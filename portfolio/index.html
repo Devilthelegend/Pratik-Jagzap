@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pratik Jagzap — Software Engineer</title>
+  <meta name="description" content="Pratik Jagzap — Software Engineer building scalable backend systems, distributed systems, and AI/RAG applications." />
+  <meta name="theme-color" content="#0b1020" />
+  <!-- Open Graph / social preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pratik Jagzap — Software Engineer" />
+  <meta property="og:description" content="Backend · Distributed Systems · AI/RAG. Building scalable services in Python with FastAPI, Redis, PostgreSQL, and vector search." />
+  <meta property="og:image" content="profile.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Inline SVG favicon (PJ monogram) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Ctext x='50%25' y='54%25' font-family='Arial,sans-serif' font-size='30' font-weight='bold' fill='%236ea8fe' text-anchor='middle' dominant-baseline='middle'%3EPJ%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll progress bar -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <!-- Animated background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <!-- Navbar -->
+  <header class="nav" id="nav">
+    <a href="#hero" class="nav__logo">PJ<span>.</span></a>
+    <nav class="nav__links" id="navLinks" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#opensource">Open Source</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+      <button class="nav__burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <div class="hero__grid intro">
+        <div class="hero__inner">
+          <p class="hero__eyebrow">Hi, I'm</p>
+          <h1 class="hero__name">Pratik <span class="grad">Jagzap</span></h1>
+          <h2 class="hero__role" id="typedRole">Software Engineer</h2>
+          <p class="hero__summary">
+            Software Engineer at <strong>Cisco</strong> building scalable backend systems and AI-powered
+            applications — REST APIs, async workflows, distributed task processing, and RAG-based LLM apps,
+            backed by PostgreSQL, Redis, and vector search.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#projects">View Projects</a>
+            <a class="btn btn--ghost" href="Pratik_Jagzap_Resume.pdf" download="Pratik_Jagzap_Resume.pdf"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>Resume</a>
+            <a class="btn btn--ghost" href="https://github.com/Devilthelegend" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.57.1.78-.25.78-.55v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+            <a class="btn btn--ghost" href="#contact"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contact</a>
+          </div>
+          <div class="hero__stats">
+            <div class="stat"><span class="stat__num" data-count="400">0</span><span class="stat__label">LeetCode solved</span></div>
+            <div class="stat"><span class="stat__num" data-count="3">0</span><span class="stat__label">Merged OSS PRs (19.5K⭐ repo)</span></div>
+            <div class="stat"><span class="stat__num" data-count="15" data-suffix="+">0</span><span class="stat__label">REST APIs shipped</span></div>
+          </div>
+        </div>
+        <div class="hero__photo" id="heroPhoto">
+          <div class="hero__ring"></div>
+          <div class="hero__photo-frame">
+            <img src="profile.jpg" alt="Pratik Jagzap" id="profileImg"
+                 onerror="document.getElementById('heroPhoto').classList.add('hero__photo--empty')" />
+            <span class="hero__photo-fallback">PJ</span>
+          </div>
+          <span class="hero__badge"><i></i> Available for work</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tech-stack marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Python</span><span>FastAPI</span><span>Django</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>Qdrant</span><span>Docker</span><span>AWS</span><span>RAG</span><span>LLMs</span><span>SQL</span><span>C++</span>
+        <span>Python</span><span>FastAPI</span><span>Django</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>Qdrant</span><span>Docker</span><span>AWS</span><span>RAG</span><span>LLMs</span><span>SQL</span><span>C++</span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <h2 class="section__title reveal"><span>01.</span> About</h2>
+      <div class="about reveal">
+        <p>
+          I'm a Software Engineer experienced in backend engineering, distributed systems, and
+          RAG-based LLM applications. I build production-oriented services in <strong>Python</strong> with
+          <strong>FastAPI</strong> and <strong>Django</strong>, focusing on reliability, performance, and clean design —
+          from task queues and workflow orchestration to hybrid retrieval and LLM inference layers.
+        </p>
+        <ul class="about__facts">
+          <li>📍 Bengaluru, India</li>
+          <li>🎓 B.Tech, Computer Engineering</li>
+          <li>🌐 Open-source contributor</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience">
+      <h2 class="section__title reveal"><span>02.</span> Experience</h2>
+      <div class="timeline" id="timeline"></div>
+    </section>
+
+    <!-- Projects -->
+    <section class="section" id="projects">
+      <h2 class="section__title reveal"><span>03.</span> Projects</h2>
+      <div class="cards" id="projectCards"></div>
+    </section>
+
+    <!-- Open Source -->
+    <section class="section" id="opensource">
+      <h2 class="section__title reveal"><span>04.</span> Open Source</h2>
+      <div class="oss reveal">
+        <div class="oss__head">
+          <h3>Code-Review-Graph <span class="badge">19.5K ⭐ production repo</span></h3>
+          <a href="https://github.com/tirth8205/code-review-graph" target="_blank" rel="noopener">View repo ↗</a>
+        </div>
+        <div class="oss__prs" id="ossPrs"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <h2 class="section__title reveal"><span>05.</span> Skills</h2>
+      <div class="skills" id="skills-grid"></div>
+    </section>
+
+    <!-- Education + Certs -->
+    <section class="section" id="education">
+      <h2 class="section__title reveal"><span>06.</span> Education &amp; Certifications</h2>
+      <div class="edu reveal">
+        <div class="edu__card">
+          <h3>Sanjivani College of Engineering</h3>
+          <p class="edu__sub">B.Tech, Computer Engineering · Kopargaon, India · Apr 2024</p>
+          <p class="edu__meta">CGPA 7.76/10 · DSA, OS, Distributed Systems, DBMS, Machine Learning</p>
+        </div>
+        <div class="edu__card">
+          <h3>Certifications</h3>
+          <p class="edu__meta">Google Cloud Fundamentals: Core Infrastructure — Google Cloud Skills Boost</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section--contact" id="contact">
+      <h2 class="section__title reveal"><span>07.</span> Get in touch</h2>
+      <p class="contact__text reveal">Open to backend, distributed systems, and AI engineering roles. Let's build something.</p>
+
+      <button class="contact__email reveal" data-copy="pratikjagzap530@gmail.com" title="Click to copy">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>pratikjagzap530@gmail.com</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+      </button>
+      <div class="contact__links reveal">
+        <a class="btn btn--ghost" href="https://www.linkedin.com/in/pratik-jagzap" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
+        <a class="btn btn--ghost" href="https://github.com/Devilthelegend" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.57.1.78-.25.78-.55v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <a href="#hero" class="footer__logo">PJ<span>.</span></a>
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+      </nav>
+      <div class="footer__social">
+        <a href="https://github.com/Devilthelegend" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.57.1.78-.25.78-.55v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .3.2.66.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+        <a href="https://www.linkedin.com/in/pratik-jagzap" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.72C24 .77 23.2 0 22.22 0Z"/></svg></a>
+        <a href="mailto:pratikjagzap530@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+    </div>
+    <p class="footer__note">Designed &amp; built by Pratik Jagzap · Vanilla HTML · CSS · JS · © <span id="year"></span></p>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Architecture diagram modal -->
+  <div class="modal" id="archModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <div class="modal__head">
+        <h3 id="archTitle">Architecture</h3>
+        <button class="modal__close" data-close aria-label="Close">✕</button>
+      </div>
+      <p class="modal__hint">System architecture · scroll / pinch to zoom</p>
+      <div class="modal__body"><div class="mermaid-wrap" id="archBody"></div></div>
+    </div>
+  </div>
+
+  <!-- Bot mascot with active/inactive indicator + Ask-about-Pratik chat -->
+  <div class="bot" id="bot" title="Ask about Pratik">
+    <div class="bot__chat" id="botChat" aria-hidden="true" role="dialog" aria-label="Ask about Pratik">
+      <div class="bot__chat-head">
+        <span class="bot__chat-title"><span class="bot__chat-dot"></span> Ask about Pratik</span>
+        <button class="bot__chat-close" id="botChatClose" aria-label="Close chat">✕</button>
+      </div>
+      <div class="bot__chat-log" id="botChatLog"></div>
+      <div class="bot__chat-chips" id="botChatChips"></div>
+      <form class="bot__chat-form" id="botChatForm">
+        <input type="text" id="botChatInput" placeholder="Ask about experience, projects…" autocomplete="off" aria-label="Your question" />
+        <button type="submit" aria-label="Send message">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+    </div>
+    <div class="bot__bubble" id="botBubble"></div>
+    <button class="bot__body" id="botBody" aria-label="Open assistant chat">
+      <div class="bot__antenna"></div>
+      <div class="bot__face">
+        <span class="bot__eye"></span>
+        <span class="bot__eye"></span>
+      </div>
+      <span class="bot__status" id="botStatus">Active</span>
+    </button>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
