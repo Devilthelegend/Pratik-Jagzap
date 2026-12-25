@@ -23,6 +23,25 @@ const experience = [
 
 const projects = [
   {
+    icon: "🛡️", name: "mcp-guard",
+    tagline: "Security Firewall & HTTP/SSE Gateway for MCP Servers",
+    desc: "Zero-dependency Python security firewall sitting between AI agents and stdio or HTTP/SSE MCP servers. Blocks tool poisoning and rug-pulls via SHA-256 mcp.lock pinning, indirect prompt injection, secret leaks (DLP redaction), SSRF, command injection, and path traversal — with HMAC hash-chained audit logs, OWASP ASI01–ASI10 mapping, Prometheus metrics, and a live SOC dashboard (0.29 ms p50 / 0.84 ms p95 / 1.30 ms p99 local latency).",
+    tags: ["Python", "MCP", "AI Security", "HTTP/SSE", "DLP", "OWASP ASI", "Docker"],
+    repo: "https://github.com/Devilthelegend/mcp-guard",
+    arch: `flowchart TB
+  AG["AI Agent / MCP Client"] <-->|"stdio / HTTP / SSE"| GW["mcp-guard Gateway"]
+  subgraph Pipe["Security Pipeline (Zero Deps)"]
+    direction TB
+    A1["Auth + Rate Limiting"] --> A2["Policy + RBAC + SSRF<br/>command / path guards"]
+    A2 --> A3["DLP + Prompt Injection<br/>mcp.lock SHA-256 pinning"]
+    A3 --> A4["OWASP ASI01-ASI10<br/>HMAC hash-chained audit"]
+  end
+  GW --> A1
+  A4 <--> SRV["MCP Server(s)"]
+  A4 -.-> UI["Live SOC Dashboard :8090"]
+  A4 -.-> OPS["Prometheus /metrics<br/>Alerts + SOC Reports"]`,
+  },
+  {
     icon: "🧠", name: "NexusAI",
     tagline: "Multi-Tenant AI Knowledge Platform",
     desc: "Multi-tenant platform returning document-grounded, cited answers via a hybrid RAG pipeline, streaming chat, and tool-using agents — every tenant isolated by workspace_id. Async ingestion with idempotent checksums and dead-letter/replay, plus hybrid retrieval fused with Reciprocal Rank Fusion.",
@@ -344,10 +363,11 @@ const A = {
 };
 
 const projIntents = [
-  { keys: ["nexus", "knowledge platform", "multi-tenant"], i: 0 },
-  { keys: ["taskk", "task queue", "task-queue", "taskqueue"], i: 1 },
-  { keys: ["flowsync", "flow sync", "workflow", "orchestrat", " dag"], i: 2 },
-  { keys: ["congestion", "traffic", "flipkart"], i: 3 },
+  { keys: ["mcp-guard", "mcp guard", "mcp", "firewall", "soc dashboard", "dlp", "tool poisoning", "rug pull", "rug-pull"], i: 0 },
+  { keys: ["nexus", "knowledge platform", "multi-tenant"], i: 1 },
+  { keys: ["taskk", "task queue", "task-queue", "taskqueue"], i: 2 },
+  { keys: ["flowsync", "flow sync", "workflow", "orchestrat", " dag"], i: 3 },
+  { keys: ["congestion", "traffic", "flipkart"], i: 4 },
 ];
 const intents = [
   { keys: ["hi ", "hello", "hey", "greet", "who are you"], reply: A.greeting },
@@ -372,7 +392,7 @@ const answer = (raw) => {
   projIntents.forEach((pi) => { const s = score(pi.keys); if (s > bestScore) { bestScore = s; best = () => A.project(projects[pi.i]); } });
   intents.forEach((it) => { const s = score(it.keys); if (s > bestScore) { bestScore = s; best = it.reply; } });
   if (best && bestScore > 0) return best();
-  return `I can tell you about Pratik's <b>experience</b>, <b>projects</b> (NexusAI, Taskk-Queue, FlowSync), <b>skills / tech stack</b>, <b>open-source work</b>, or <b>how to contact him</b>. Try a suggestion below 👇`;
+  return `I can tell you about Pratik's <b>experience</b>, <b>projects</b> (mcp-guard, NexusAI, Taskk-Queue, FlowSync), <b>skills / tech stack</b>, <b>open-source work</b>, or <b>how to contact him</b>. Try a suggestion below 👇`;
 };
 
 const chatEl = $("#botChat"), chatLog = $("#botChatLog"), chatForm = $("#botChatForm"),
@@ -402,7 +422,7 @@ const sendQuery = (q) => {
   chatInput.value = "";
   respond(text);
 };
-const chatSuggestions = ["His experience?", "Tell me about NexusAI", "Tech stack?", "Open-source work?", "Download résumé?", "How to contact?"];
+const chatSuggestions = ["Tell me about mcp-guard", "His experience?", "Tell me about NexusAI", "Tech stack?", "Open-source work?", "Download résumé?", "How to contact?"];
 const renderChips = () => {
   chatChips.innerHTML = "";
   chatSuggestions.forEach((c) => {
